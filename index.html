@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101716"><meta name="description" content="Turn a year's moments into a living, private-first archive.">
+<title>TRACE / 2026 — A Year, Reassembled</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="starter.js"></script>
+<script defer src="app.js"></script>
+<script defer src="proof.js"></script>
+<script defer src="proof-ui.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="wordmark" href="#" aria-label="Trace home"><span class="brand-symbol"><i></i><i></i><i></i><i></i></span> TRACE<span class="period">.</span></a>
+  <div class="header-middle">Personal archive <span class="slash">/</span> <strong>2026</strong></div>
+  <div class="top-actions"><span class="local"><i></i> Local-first archive</span><button class="button quiet" id="openStudio">Edit archive</button><button class="button primary" id="openCapsule">Make capsule <span aria-hidden="true">＋</span></button></div>
+</header>
+<main>
+  <section class="intro">
+    <div class="intro-left"><div class="eyebrow">A YEAR, REASSEMBLED</div><h1>Time leaves <em>traces.</em></h1><p>Explore a year not as a highlight reel, but as a collection of moments, ideas and questions worth remembering.</p><a class="proof-jump" href="#proofLab"><span class="proof-jump-icon" aria-hidden="true">✳</span> Try the privacy proof lab <span class="proof-jump-caption">Verify a memory without revealing the rest</span></a></div>
+    <div class="stats" aria-label="Archive overview"><div><strong id="countStat">—</strong><span>traces</span></div><div><strong id="monthStat">—</strong><span>months</span></div><div><strong id="catStat">—</strong><span>threads</span></div></div>
+  </section>
+  <div class="workspace">
+    <section class="explorer" aria-label="Explore archive">
+      <div class="section-head"><div><h2>Explore the year</h2><p id="resultLabel" aria-live="polite"></p></div><div class="switcher" role="group" aria-label="Archive view"><button id="orbitBtn" aria-pressed="true">Orbit</button><button id="timelineBtn" aria-pressed="false">Timeline</button></div></div>
+      <div class="filter-row"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Find a trace…" aria-label="Search traces"></label><div id="filters" class="filters" aria-label="Filter by thread"></div></div>
+      <div class="visitor-row"><label class="toggle-label"><input id="publicMode" type="checkbox"><span class="toggle"></span> Public preview</label><span id="modeText">Private notes are visible only here.</span></div>
+      <div id="orbit" class="orbit" aria-label="Interactive radial view of 2026"><canvas id="orbitCanvas" aria-hidden="true"></canvas><div class="orbit-core"><span>JAN — DEC</span><strong>2026</strong><small id="coreCount"></small></div><div id="orbitNodes"></div><div class="orbit-hint">Select a luminous point to uncover its story.</div></div>
+      <div id="timeline" class="timeline" hidden></div>
+      <div class="empty" id="emptyState" hidden><strong>No matching traces</strong><p>Try a different search or thread.</p><button class="button quiet" id="resetFilters">Reset filters</button></div>
+      <div class="legend" id="legend"></div>
+    </section>
+    <aside class="detail" aria-label="Selected trace"><div class="detail-header"><span class="eyebrow">OPEN TRACE</span><span id="detailIndex"></span></div><div id="detailContent" class="detail-content"></div><div class="detail-nav"><button id="prev" class="button quiet" aria-label="Previous trace">‹ Previous</button><button id="next" class="button quiet" aria-label="Next trace">Next ›</button></div></aside>
+  </div>
+  <section class="proof-lab" id="proofLab" aria-labelledby="proofLabTitle">
+  <div class="proof-intro">
+    <div><div class="eyebrow">SELECTIVE DISCLOSURE</div><h2 id="proofLabTitle">Reveal the story.<br>Keep the rest sealed.</h2><p>A cryptographic commitment lets a reader verify selected traces against a shared fingerprint without receiving your undisclosed records.</p></div>
+    <div class="proof-decision"><span class="proof-decision-mark">⌘</span><div><strong>Try a real verification</strong><p>Seal the demo archive, then change a disclosed title. Watch verification fail.</p></div></div>
+  </div>
+  <div class="proof-workspace">
+    <div class="proof-source">
+      <div class="proof-source-top"><h3>Choose what to reveal</h3><div class="switcher" role="group" aria-label="Proof archive source"><button id="proofDemo" aria-pressed="true">Demo</button><button id="proofArchive" aria-pressed="false">My archive</button></div></div>
+      <p id="proofModeText" class="muted"></p>
+      <div class="proof-source-count"><span><strong id="proofTotal">—</strong> records</span><span id="proofSelection" class="selection-label"></span></div>
+      <div class="proof-rows" id="proofRows"></div>
+      <button class="button primary wide" id="proofSeal">Seal archive &amp; create proof</button>
+      <div class="proof-small">Every record gets a fresh 128-bit salt. Change the selection after sealing to prove a different subset against the same root. Unshared text and salts are not exported.</div>
+    </div>
+    <div class="proof-visual">
+      <div class="proof-visual-title"><h3>Commitment</h3><button class="text-button" id="copyProofRoot">Copy fingerprint</button></div>
+      <div class="proof-root"><span>SHA-256 ROOT</span><code id="rootHash">Not sealed</code></div>
+      <div class="proof-metrics"><div><span class="dot green-dot"></span><strong id="proofShown">—</strong><small>disclosed</small></div><div><span class="dot hidden-dot"></span><strong id="proofHidden">—</strong><small>undisclosed</small></div></div>
+      <div id="proofTree" class="proof-tree" aria-label="Merkle commitment tree"></div>
+      <div id="proofPath" class="proof-path"></div>
+    </div>
+    <div class="proof-verifier">
+      <div><h3>Independent verifier</h3><p class="muted">Check a package against a reference fingerprint. A matching root proves inclusion in that snapshot, not who wrote a record or when.</p></div>
+      <label class="reference-label">Reference fingerprint<input id="proofReference" placeholder="Paste a trusted root (optional)" autocomplete="off" spellcheck="false"></label>
+      <div class="proof-tools"><button class="button primary" id="proofVerify">Verify proof</button><button class="button quiet" id="proofTamper">Alter a record</button><button class="button quiet" id="proofReset">Restore original</button><button class="button quiet" id="proofDownload">Download proof</button><button class="button quiet" id="proofImport">Import proof</button><input type="file" id="proofFile" accept=".json,application/json" hidden></div>
+      <div id="proofStatus" class="proof-status" role="status">Seal the archive to create a fingerprint.</div>
+    </div>
+  </div>
+  <div class="proof-foot"><span>SHA-256 · salted leaves · Merkle inclusion proofs</span><span>No blockchain, identity claim or timestamp is implied.</span></div>
+</section>
+<section class="chapters"><div class="section-head"><div><h2>Threads of a year</h2><p>The themes that connect moments, even months apart.</p></div><button class="text-button" id="resetBottom">View all traces</button></div><div id="threadCards" class="thread-cards"></div></section>
+  <section class="capsule-promo"><div class="capsule-mark" aria-hidden="true"><div></div><span>26</span></div><div><h2>Leave something for the future.</h2><p>Export a verified, portable snapshot of the traces you choose. No account, server, or permanent lock-in.</p></div><button class="button primary" id="promoCapsule">Create a time capsule</button></section>
+  <footer><span>TRACE / 2026</span><span>Built as a private-first prototype · no trackers · browser-local editing</span><span>Every trace has a source.</span></footer>
+</main>
+<dialog id="studio" class="dialog"><div class="dialog-head"><div><div class="eyebrow">YOUR ARCHIVE</div><h2>Archive studio</h2></div><button class="icon-button" data-close="studio" aria-label="Close editor">×</button></div><p class="muted">Edit, add or remove traces. Changes stay on this device. Review every trace before sharing.</p><div class="studio-actions"><button class="button primary" id="newTrace">＋ Add trace</button><button class="button quiet" id="importBtn">Import capsule</button><input type="file" id="importFile" accept="application/json,.json" hidden><button class="button quiet danger" id="restoreBtn">Restore starter</button></div><div class="studio-layout"><div id="studioList"></div><form id="traceForm"><label>Title<input required maxlength="90" name="title"></label><div class="form-row"><label>Date<input name="date" type="date" min="2026-01-01" max="2026-12-31" required></label><label>Thread<select name="category"></select></label></div><label>What happened?<textarea name="description" rows="4" maxlength="700" required></textarea></label><label>What stayed with you?<textarea name="reflection" rows="3" maxlength="500"></textarea></label><label>Source / evidence<input name="source" maxlength="180" required></label><label class="check"><input type="checkbox" name="public"> Include in public preview and capsule</label><div class="form-actions"><button class="button primary" type="submit">Save trace</button><button class="button quiet danger" type="button" id="deleteTrace">Delete</button></div></form></div><p id="studioStatus" class="status" role="status"></p></dialog>
+<dialog id="capsule" class="dialog capsule-dialog"><div class="dialog-head"><div><div class="eyebrow">PRESERVE THE YEAR</div><h2>Time capsule</h2></div><button class="icon-button" data-close="capsule" aria-label="Close capsule">×</button></div><p class="muted">A self-contained JSON snapshot with a SHA-256 checksum. The checksum detects changes; it doesn't prove authorship.</p><div class="capsule-summary"><strong id="capsuleCount">—</strong><span>traces safe to share</span></div><label class="check"><input type="checkbox" id="includePrivate"> Include private traces too</label><label class="message-label">A note to your future self <textarea id="capsuleNote" rows="3" placeholder="What should you remember about this year?"></textarea></label><div class="hash-box"><span>INTEGRITY FINGERPRINT</span><code id="hashText">Preparing…</code></div><button class="button primary wide" id="downloadCapsule">Download verified capsule</button><button class="button quiet wide public-download" id="downloadPublic">Download public HTML edition</button><p class="muted export-note">The public HTML contains only approved traces, unlike preview mode which merely hides unapproved entries.</p><p id="capsuleStatus" class="status" role="status"></p></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+</body></html>
